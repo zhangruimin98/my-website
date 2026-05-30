@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>张瑞敏 (Ruimin Zhang) | 个人作品集与灵感空间</title>
+  
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- React & ReactDOM (Production CDN) -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  
+  <!-- Babel Standalone (In-browser JSX compilation for easy standalone preview) -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Tailwind Configuration to support brand colors -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#00d2ff',
+              dark: '#008eb0',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* CSS Styling Customizations */
+    html, body {
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background-color: #0c0c0c;
+      color: #ffffff;
+      scroll-behavior: smooth;
+    }
+
+    /* Custom elegant dark scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(12, 12, 12, 0.9);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 9999px;
+      border: 2px solid rgba(12, 12, 12, 0.9);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* selection glow */
+    ::selection {
+      background-color: rgba(0, 210, 255, 0.3);
+      color: #ffffff;
+    }
+
+    /* Liquid Glass Effect */
+    .liquid-glass {
+      background: rgba(255, 255, 255, 0.015);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: none;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08), 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+    .liquid-glass::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.4px;
+      background: linear-gradient(180deg,
+        rgba(255, 255, 255, 0.35) 0%,
+        rgba(255, 255, 255, 0.10) 20%,
+        rgba(255, 255, 255, 0) 40%,
+        rgba(255, 255, 255, 0) 60%,
+        rgba(255, 255, 255, 0.10) 80%,
+        rgba(255, 255, 255, 0.35) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Shiny gradient animation keyframes */
+    @keyframes shiny {
+      0% {
+        background-position: -200% center;
+      }
+      100% {
+        background-position: 200% center;
+      }
+    }
+
+    .animate-shiny {
+      animation: shiny 7s linear infinite;
+    }
+
+    /* Cinematic Selected Works Typo & Layout */
+    .c3-works-section {
+      position: relative;
+      padding: 5rem 0;
+      overflow: hidden;
+    }
+
+    .c3-watermark-container {
+      position: absolute;
+      top: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 80rem;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+      text-align: center;
+      opacity: 0.04;
+    }
+
+    .c3-watermark-main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-weight: 900;
+      font-size: 5rem;
+      line-height: 0.9;
+      text-transform: uppercase;
+      letter-spacing: -0.05em;
+    }
+
+    @media (min-width: 768px) {
+      .c3-watermark-main {
+        font-size: 12rem;
+      }
+    }
+
+    .c3-watermark-line-1 {
+      background: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.1) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .c3-watermark-line-2 {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .c3-cards-container {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    @media (min-width: 1024px) {
+      .c3-cards-container {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .c3-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 1.5rem;
+      padding: 2.25rem;
+      background: rgba(255, 255, 255, 0.015);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05), 0 20px 48px rgba(0, 0, 0, 0.5);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .c3-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.2px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.02) 100%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      transition: opacity 0.4s;
+      opacity: 0.8;
+    }
+
+    .c3-card:hover {
+      transform: translateY(-8px);
+      background: rgba(255, 255, 255, 0.025);
+      border-color: rgba(0, 210, 255, 0.25);
+    }
+
+    .c3-card:hover::before {
+      background: linear-gradient(180deg, rgba(0, 210, 255, 0.4) 0%, rgba(255, 255, 255, 0.05) 100%);
+      opacity: 1;
+    }
+
+    .c3-card-pro {
+      background: rgba(14, 20, 32, 0.7);
+      border-color: rgba(0, 210, 255, 0.2);
+      box-shadow: inset 0 1px 2px rgba(0, 210, 255, 0.1), 0 25px 60px rgba(0, 210, 255, 0.08);
+    }
+
+    .c3-card-pro::before {
+      background: linear-gradient(180deg, rgba(0, 210, 255, 0.6) 0%, rgba(0, 210, 255, 0.1) 100%);
+      opacity: 1;
+    }
+
+    .c3-card-pro:hover {
+      background: rgba(16, 26, 46, 0.85);
+      box-shadow: inset 0 1px 2px rgba(0, 210, 255, 0.2), 0 35px 70px rgba(0, 210, 255, 0.15);
+    }
+
+    .c3-tier-small {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 0.5rem;
+    }
+
+    .c3-card-pro .c3-tier-small {
+      color: #00d2ff;
+    }
+
+    .c3-tier-large {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .c3-desc {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 1rem;
+    }
+
+    .c3-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      flex-grow: 1;
+    }
+
+    .c3-list-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .c3-list-item-icon {
+      flex-shrink: 0;
+      width: 1.125rem;
+      height: 1.125rem;
+      margin-top: 0.125rem;
+      color: #00d2ff;
+    }
+
+    .c3-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.75rem 1.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s;
+      cursor: pointer;
+      text-decoration: none;
+      width: 100%;
+    }
+
+    .c3-btn:hover {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
+
+    .c3-card-pro .c3-btn {
+      background: #00d2ff;
+      color: #000000;
+      border-color: #00d2ff;
+    }
+
+    .c3-card-pro .c3-btn:hover {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+      box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
+    }
+
+    /* Extra support for no-scrollbar indicator */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none; /* IE and Edge */
+      scrollbar-width: none; /* Firefox */
+    }
+
+    /* CSS On-load Animation triggers */
+    .on-load-fade {
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- Target root for React Application injection -->
+  <div id="root"></div>
+
+  <!-- Inline scripts and React components compiled via Babel -->
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    // LogoMark component helper 
+    function LogoMark({ className = "w-8 h-8" }) {
+      return (
+        <svg viewBox="0 0 256 256" className={`${className} fill-current`} xmlns="http://www.w3.org/2000/svg">
+          <path d="M 0 128 C 70.692 128 128 185.308 128 256 L 64 256 C 64 220.654 35.346 192 0 192 Z M 256 192 C 220.654 192 192 220.654 192 256 L 128 256 C 128 185.308 185.308 128 256 128 Z M 128 0 C 128 70.692 70.692 128 0 128 L 0 64 C 35.346 64 64 35.346 64 0 Z M 192 0 C 192 35.346 220.654 64 256 64 L 256 128 C 185.308 128 128 70.692 128 0 Z" />
+        </svg>
+      );
+    }
+
+    // App Navigation component
+    function Navbar() {
+      const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+      const navItems = [
+        { name: "专业能力", id: "expertise" },
+        { name: "代表作品", id: "works" },
+        { name: "核心经历", id: "experience" },
+        { name: "联系我", id: "contact" }
+      ];
+
+      const handleScroll = (id) => {
+        setMobileMenuOpen(false);
+        const element = document.getElementById(id);
+        if (element) {
+          const top = element.getBoundingClientRect().top + window.pageYOffset - 80;
+          window.scrollTo({ top, behavior: "smooth" });
+        }
+      };
+
+      return (
+        <header className="sticky top-0 z-50 w-full bg-[#0c0c0ced]/60 backdrop-blur-md border-b border-white/5 transition-all">
+          <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div className="flex items-center gap-3 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+              <LogoMark className="w-8 h-8 text-white hover:text-brand transition-colors duration-300" />
+              <span className="font-semibold text-lg tracking-tight hover:text-brand transition-colors duration-300">
+                張瑞敏 <span className="text-xs text-white/50 font-normal">Ruimin</span>
+              </span>
+            </div>
+
+            <nav className="hidden md:flex items-center gap-8">
+              {navItems.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => handleScroll(item.id)}
+                  className="text-sm font-medium text-white/70 hover:text-white transition-all cursor-pointer hover:scale-105"
+                >
+                  {item.name}
+                </button>
+              ))}
+            </nav>
+
+            <div className="hidden md:flex items-center">
+              <a
+                href="https://www.zcool.com.cn/work/ZNzM2MzMwODA=.html"
+                target="_blank"
+                rel="noreferrer"
+                className="group inline-flex items-center gap-2 rounded-full bg-white text-black font-semibold text-sm px-5 py-2.5 transition-all duration-300 hover:bg-[#00d2ff] hover:text-black hover:shadow-[0_0_15px_rgba(0,210,255,0.4)]"
+              >
+                站酷作品集
+                <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+              </a>
+            </div>
+
+            <div className="md:hidden flex items-center">
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="w-10 h-10 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-white active:scale-95 transition-all"
+              >
+                {mobileMenuOpen ? "✕" : "☰"}
+              </button>
+            </div>
+          </div>
+
+          {mobileMenuOpen && (
+            <div className="md:hidden border-b border-white/10 bg-[#0c0c0cf5] backdrop-blur-xl overflow-hidden transition-all duration-300">
+              <div className="px-6 py-6 flex flex-col gap-5">
+                {navItems.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => handleScroll(item.id)}
+                    className="text-left py-2 text-base font-medium text-white/80 hover:text-white hover:text-brand transition-colors border-b border-white/5"
+                  >
+                    {item.name}
+                  </button>
+                ))}
+                <a
+                  href="https://www.zcool.com.cn/work/ZNzM2MzMwODA=.html"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-2 w-full text-center rounded-full bg-white text-black font-semibold text-sm py-3 flex items-center justify-center gap-2"
+                >
+                  前往站酷主页
+                </a>
+              </div>
+            </div>
+          )}
+        </header>
+      );
+    }
+
+    // Hero Section view component 
+    function Hero() {
+      const gradientStyle = {
+        backgroundImage:
+          "linear-gradient(to right, #091020 0%, #0B2551 12.5%, #A4F4FD 32.5%, #00d2ff 50%, #A4F4FD 67.5%, #0B2551 87.5%, #091020 100%)",
+        backgroundSize: "200% auto",
+        WebkitBackgroundClip: "text",
+        color: "transparent",
+        WebkitTextFillColor: "transparent",
+        filter: "url(#c3-noise)"
+      };
+
+      const handleScrollToWorks = () => {
+        const element = document.getElementById("works");
+        if (element) {
+          const top = element.getBoundingClientRect().top + window.pageYOffset - 80;
+          window.scrollTo({ top, behavior: "smooth" });
+        }
+      };
+
+      return (
+        <section className="relative pt-16 md:pt-28 pb-20 text-center flex flex-col items-center max-w-5xl mx-auto px-6 z-10 on-load-fade">
+          {/* Recruiter Alert Pill with customized text */}
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-brand/20 bg-brand/5 text-brand text-xs font-medium mb-8 backdrop-blur-md shadow-[0_0_15px_rgba(0,210,255,0.05)]">
+            <span className="w-2 h-2 rounded-full bg-brand animate-pulse" />
+            <span>欢迎来到张瑞敏的灵感空间</span>
+          </div>
+
+          <h1 className="text-5xl sm:text-6xl md:text-8xl font-black tracking-tight leading-[1.05]">
+            <span className="block text-white">UI/UX Design.</span>
+            <span className="block animate-shiny py-1" style={gradientStyle}>
+              Vibe Coding.
+            </span>
+          </h1>
+
+          <p className="mt-8 text-white/70 max-w-2xl mx-auto text-base sm:text-lg leading-[1.8] font-light">
+            Hi, 我是 <span className="font-semibold text-white">张瑞敏 (Ruimin Zhang)</span>。
+            <span className="block mt-2 text-white font-medium">
+              懂前端的业务型 UI/UX 设计师，用严谨的逻辑与代码助力产品体验落地。
+            </span>
+            深耕 B 端金融领域，主导过企业级组件库设计，并跨界扮演 UX+前端双重角色直接保障开发还原度达 95%+。
+          </p>
+
+          <div className="mt-10 flex flex-col items-center gap-4">
+            <button
+              onClick={handleScrollToWorks}
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-white text-black font-semibold text-sm px-8 py-4 transition-all duration-300 hover:bg-[#00d2ff] hover:text-black hover:scale-[1.03] active:scale-[0.98] shadow-lg hover:shadow-[0_0_25px_rgba(0,210,255,0.4)] cursor-pointer"
+            >
+              <span>浏览代表作品</span>
+              <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+              </svg>
+            </button>
+
+            <div className="flex items-center gap-2 text-xs text-white/45 mt-2">
+              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <span>期望城市：郑州 / 上海 / 杭州 (接受跨城发展与面试)</span>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    // macOS Style status strip
+    function MenuBar() {
+      const menuItems = ["File", "Edit", "View", "Go", "Window", "Help"];
+
+      return (
+        <div className="w-full h-10 bg-black/45 backdrop-blur-md border-y border-white/10 select-none z-20 relative">
+          <div className="max-w-6xl mx-auto px-6 h-full flex items-center justify-between text-xs font-mono">
+            <div className="flex items-center gap-4 sm:gap-6 text-white/50 overflow-x-auto no-scrollbar">
+              <div className="flex items-center gap-1.5 text-white font-bold flex-shrink-0">
+                <span className="text-[#00d2ff]">◆</span>
+                <span>Ruimin OS</span>
+              </div>
+              <div className="hidden sm:flex items-center gap-4">
+                {menuItems.map((item) => (
+                  <span key={item} className="hover:text-white cursor-pointer transition-colors">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 text-brand font-medium">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
+              <span className="text-[#00d2ff]">Active & Available for Hire</span>
+              <span className="hidden md:inline text-white/30">|</span>
+              <div className="hidden md:flex items-center gap-1.5 text-white/50">
+                <span>Luoyang / Remote</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // Interactive Skills / B-End mockup Dashboard
+    function DashboardMockup() {
+      const activeNavItem = "Overview";
+      const navItems = ["Overview", "Data Models", "Workflows", "Audit Logs", "Settings"];
+
+      return (
+        <section className="max-w-6xl mx-auto px-6 py-16 md:py-24 z-20 relative">
+          <div className="relative rounded-2xl overflow-hidden border border-white/15 bg-[#0e1014]/93 backdrop-blur-3xl shadow-[0_30px_100px_rgba(0,0,0,0.8)]">
+            
+            {/* Window title bar */}
+            <div className="h-12 border-b border-white/10 bg-black/40 px-6 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="w-3 h-3 rounded-full bg-[#ff5f57]" />
+                <span className="w-3 h-3 rounded-full bg-[#febc2e]" />
+                <span className="w-3 h-3 rounded-full bg-[#28c840]" />
+              </div>
+              <span className="text-xs text-white/40 font-mono select-none tracking-wider">
+                Finance Management System — B-End Design Standard
+              </span>
+              <div className="w-[36px]" />
+            </div>
+
+            <div className="grid grid-cols-12 h-auto md:h-[550px] overflow-hidden text-sm">
+              {/* Sidebar content */}
+              <aside className="col-span-12 md:col-span-3 border-b md:border-b-0 md:border-r border-white/10 bg-black/20 p-5 flex flex-col justify-between">
+                <div>
+                  <button className="w-full group inline-flex items-center justify-between rounded-lg bg-white text-black text-xs font-semibold px-4 py-3 hover:bg-brand transition-all duration-300">
+                    <span className="flex items-center gap-2">
+                      <span>★</span>
+                      <span>Interactive Live Demo</span>
+                    </span>
+                  </button>
+
+                  <div className="mt-8 space-y-1.5">
+                    {navItems.map((item) => {
+                      const isActive = item === activeNavItem;
+                      return (
+                        <button
+                          key={item}
+                          className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-150 text-left cursor-pointer ${
+                            isActive ? "bg-white/10 text-white font-medium" : "text-white/50 hover:bg-white/5 hover:text-white"
+                          }`}
+                        >
+                          <span className={`w-1.5 h-1.5 rounded-full ${isActive ? "bg-brand" : "bg-transparent"}`} />
+                          <span>{item}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="mt-8 pt-4 border-t border-white/10">
+                  <span className="text-[10px] uppercase font-bold tracking-widest text-white/30 block mb-3 font-mono">
+                    Component Stack & Restore
+                  </span>
+                  <div className="grid grid-cols-2 gap-y-3 gap-x-2 text-xs">
+                    <div className="flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-[#00d2ff]" />
+                      <span className="text-white/60 font-mono text-[11px]">HTML/CSS</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-[#A4F4FD]" />
+                      <span className="text-white/60 font-mono text-[11px]">JavaScript</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-[#f59e0b]" />
+                      <span className="text-white/60 font-mono text-[11px]">VS Code</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-[#10b981]" />
+                      <span className="text-white/60 font-mono text-[11px]">AIGC Workflow</span>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+
+              {/* Main Workspace content */}
+              <main className="col-span-12 md:col-span-9 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto index-charts text-white">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="liquid-glass rounded-xl p-5 hover:bg-white/[0.03] transition-all duration-300">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold text-white/50">设计一致性提升</span>
+                    </div>
+                    <div className="text-3xl font-extrabold text-white mt-3 flex items-baseline gap-1.5">
+                      83%
+                      <span className="text-xs text-emerald-400 font-mono font-medium">↑</span>
+                    </div>
+                  </div>
+
+                  <div className="liquid-glass rounded-xl p-5 hover:bg-white/[0.03] transition-all duration-300">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold text-white/50">开发落地还原率</span>
+                    </div>
+                    <div className="text-3xl font-extrabold text-white mt-3 flex items-baseline gap-1.5">
+                      95%+
+                    </div>
+                  </div>
+
+                  <div className="liquid-glass rounded-xl p-5 hover:bg-white/[0.03] transition-all duration-300">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold text-white/50">AIGC提效指数</span>
+                    </div>
+                    <div className="text-3xl font-extrabold text-white mt-3 flex items-baseline gap-1.5">
+                      +40%
+                    </div>
+                  </div>
+                </div>
+
+                <div className="liquid-glass rounded-xl p-6 mt-6 flex-grow flex flex-col justify-between min-h-[220px]">
+                  <div className="border-b border-white/5 pb-4">
+                    <h4 className="text-sm font-semibold text-white">
+                      邮储银行智能客服平台交互热度与埋点链路研判
+                    </h4>
+                    <p className="text-[11px] text-white/40 mt-1">
+                      通过追踪低效停留、优化冗长流程，缩短开户办理与二次工单配置周期
+                    </p>
+                  </div>
+
+                  <div className="mt-6 space-y-4">
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between text-[11px] text-white/50 font-mono">
+                        <span>系统高复杂度页面载入效率提升 (智能客服控制台)</span>
+                        <span className="text-white">680ms ➡️ 120ms</span>
+                      </div>
+                      <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+                        <div className="h-full bg-brand rounded-full" style={{ width: '85%' }}></div>
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between text-[11px] text-white/50 font-mono">
+                        <span>信息层级交互冗余度裁剪量 (知识库查询面板)</span>
+                        <span className="text-brand">83% (极大重构效率)</span>
+                      </div>
+                      <div className="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+                        <div className="h-full bg-[#A4F4FD] rounded-full" style={{ width: '70%' }}></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </main>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    // Interactive Capabilities / Expertise Grid list
+    function Expertise() {
+      const chips = [
+        "To B (企业级大系统)",
+        "金融核心系统设计",
+        "VS Code 样式跟进",
+        "盒子模型调试",
+        "组件库开发规范",
+        "AIGC 流程提效",
+        "全链路可用性测试"
+      ];
+
+      return (
+        <section id="expertise" className="max-w-6xl mx-auto px-6 py-20 md:py-28 border-t border-white/10 z-20 relative">
+          <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-start">
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs text-brand font-medium tracking-wide uppercase">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand" />
+                <span>Expertise Capabilities</span>
+              </div>
+
+              <h2 className="mt-6 text-4xl md:text-5xl font-bold tracking-tight leading-[1.08] text-white">
+                让设计与代码完美融合，
+                <span className="block mt-2 text-brand">Bridge the Design-to-Code Gap.</span>
+              </h2>
+
+              <p className="mt-6 text-white/70 text-base sm:text-lg leading-[1.75] max-w-lg font-light text-justify">
+                不仅仅是进行视觉排版的设计师，我致力于打通「需求挖掘 ➡️ 视觉规范 ➡️ 前端落地」的全链路。具备极强的业务理解力与自驱力，习惯用数据与合规指征设计决策。
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-2 max-w-lg">
+                {chips.map((chip) => (
+                  <span
+                    key={chip}
+                    className="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/80 text-xs font-medium cursor-default hover:bg-white/10 hover:border-white/20 transition-all"
+                  >
+                    {chip}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="liquid-glass rounded-2xl p-6 md:p-8">
+              <div className="flex items-center justify-between mb-6 border-b border-white/5 pb-4">
+                <span className="text-sm font-semibold tracking-wide text-white/50">Core Capabilities / 核心竞争优势</span>
+              </div>
+
+              <div className="space-y-4">
+                <div className="liquid-glass rounded-lg p-5">
+                  <h3 className="font-semibold text-[15px] text-white flex items-center gap-2">
+                    <span className="text-brand">◆</span> B-End Systems (企业大系统)
+                  </h3>
+                  <p className="text-white/60 text-xs sm:text-sm leading-relaxed mt-2 pl-4">
+                    拆解业务目标建立量化设计指标，输出完整高保真交互原型、页面树谱与级联组件规范。
+                  </p>
+                </div>
+
+                <div className="liquid-glass rounded-lg p-5">
+                  <h3 className="font-semibold text-[15px] text-[#A4F4FD] flex items-center gap-2">
+                    <span className="text-[#A4F4FD]">◆</span> Vibe Coding (代码级完美还原)
+                  </h3>
+                  <p className="text-white/60 text-xs sm:text-sm leading-relaxed mt-2 pl-4">
+                    深入理解盒子布局原理，直接跟进并参与样式还原，独立解决绝大多数前端视觉差异，确保完美落地。
+                  </p>
+                </div>
+
+                <div className="liquid-glass rounded-lg p-5">
+                  <h3 className="font-semibold text-[15px] text-brand flex items-center gap-2">
+                    <span className="text-brand">◆</span> AIGC Workflow (高阶效率赋能)
+                  </h3>
+                  <p className="text-white/60 text-xs sm:text-sm leading-relaxed mt-2 pl-4">
+                    熟练应用 Google AI、即梦 等生产式 AI 工具提速产出，进行产品快速原型与物料输出。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    // Selected Works Case Studies Cards
+    function SelectedWorks() {
+      const projects = [
+        {
+          subtitle: "Code Fidelity",
+          metric: "95%+",
+          name: "客服大模型管理平台",
+          desc: "以 UX + 前端双重角色深入跟进落地过程，解决核心还原瓶颈",
+          details: [
+            "搭建企业级设计系统与前端组件库规范，彻底对齐视觉与代码",
+            "使用 VS Code 参与核心界面样式调整，确保设计图跟开发网页 1:1 还原",
+            "跟进并独立调试修复 90% 以上前端视觉差异，消除卡顿和布局错位",
+            "让最终用户体验流畅自然，极大强化了前台智能客服的操作交互感"
+          ],
+          link: "https://www.zcool.com.cn/work/ZNzM2MzMwODA=.html"
+        },
+        {
+          subtitle: "Data Driven",
+          metric: "100%",
+          name: "知识库管理系统",
+          desc: "依托埋点数据与合规指引进行界面升级，精准解决交互难点",
+          details: [
+            "严密拆解业务合规流程，依托埋点研判客服查询时的痛点反馈",
+            "对高频操作（查询、过滤、知识定位）设计极致简洁的信息视觉层级",
+            "有效消除客服办理金融业务时的疑惑感，全流程降低二次操作误区",
+            "完美通过邮储银行大集团极严格的软件合规与可用性安全测试"
+          ],
+          link: "https://www.zcool.com.cn/work/ZNzM2MzMwODA=.html"
+        },
+        {
+          subtitle: "Experience Upgrade",
+          metric: "83%↑",
+          name: "座席管理系统",
+          desc: "全面优化复杂金融场景下的信息架构与多工单交叉处理能力",
+          details: [
+            "深度解析多窗口多角色座席场景，简化传统复杂表单的多步骤操作",
+            "搭建高复用度原子级设计组件库，产品界面一致度实现 83% 的跃进",
+            "与核心前后端开发团队直连，交付效率获得项目决策层卓越好评",
+            "成功将智能座席开户及工单分发流转周期整体缩短 24% 以上"
+          ],
+          link: "https://www.zcool.com.cn/work/ZNzM2MzMwODA=.html"
+        }
+      ];
+
+      return (
+        <section id="works" className="c3-works-section max-w-6xl mx-auto px-6 z-20 relative">
+          <div className="c3-watermark-container">
+            <div className="c3-watermark-main">
+              <span className="c3-watermark-line-1">Selected</span>
+              <span className="c3-watermark-line-2">Works.</span>
+            </div>
+          </div>
+
+          <div className="relative z-10 text-center mb-16 max-w-2xl mx-auto">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 text-xs text-brand font-medium">
+              🌟 代表作品展示
+            </div>
+            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight mt-4 text-white">
+              深耕邮储银行，经典设计代表作品
+            </h2>
+            <p className="text-sm md:text-base text-white/50 mt-4 leading-relaxed font-light">
+              聚焦北京新晨科技设计主导的邮储银行核心子系统：重塑 B 端金融系统生产流程，释放数字生产效能。
+            </p>
+          </div>
+
+          <div className="c3-cards-container relative z-10">
+            {projects.map((proj, i) => (
+              <div key={proj.name} className={`c3-card ${i === 2 ? "c3-card-pro" : ""}`}>
+                <div>
+                  <div className="c3-tier-small">{proj.subtitle}</div>
+                  <div className="c3-tier-large">{proj.metric}</div>
+                  
+                  <h3 className="c3-desc text-white flex items-center justify-between border-b border-white/5 pb-3 font-semibold text-lg">
+                    <span>{proj.name}</span>
+                  </h3>
+                  
+                  <p className="text-xs text-white/50 mt-3 mb-6 bg-white/5 rounded-lg p-3 border border-white/5 leading-relaxed">
+                    {proj.desc}
+                  </p>
+
+                  <div className="c3-list">
+                    {proj.details.map((detail, index) => (
+                      <div key={index} className="c3-list-item">
+                        <span className="c3-list-item-icon mr-1 flex-shrink-0">✓</span>
+                        <span className="text-xs sm:text-sm text-white/75">{detail}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-8">
+                  <a href={proj.link} target="_blank" rel="noreferrer" className="c3-btn group">
+                    <span>查看项目完整解析长图</span>
+                    <span className="text-xs ml-1">↗</span>
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    }
+
+    // Professional Corporate Experience
+    function Experience() {
+      return (
+        <section id="experience" className="max-w-6xl mx-auto px-6 py-20 md:py-28 border-t border-white/10 z-20 relative">
+          <div className="text-center mb-16 max-w-xl mx-auto">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 text-xs text-brand font-medium">
+              💼 资历背景
+            </div>
+            <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight mt-4 text-white">
+              核心职业经历
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8 items-stretch">
+            <div className="md:col-span-2 liquid-glass rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/5 pb-6">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-brand/10 border border-brand/20 flex items-center justify-center text-brand flex-shrink-0 font-bold text-lg">
+                      🏛
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold text-white">
+                        新晨科技股份有限公司 (Sinosoft)
+                      </h3>
+                      <p className="text-xs text-brand font-mono mt-1">
+                        UI/UX 设计师 (B端金融领域) | 北京
+                      </p>
+                    </div>
+                  </div>
+                  <div className="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-white/50 w-fit font-mono">
+                    邮储银行核心项目组
+                  </div>
+                </div>
+
+                <div className="mt-6 space-y-4 text-sm sm:text-[15px] text-white/80 leading-relaxed font-light">
+                  <p>
+                    主导并深耕**邮储银行系列核心系统研发**（包括：客服大模型平台、知识库系统和座席管理平台等）。
+                  </p>
+
+                  <div className="space-y-4 pt-2">
+                    <div className="flex gap-2">
+                      <span className="text-brand flex-shrink-0 mt-0.5">▸</span>
+                      <div>
+                        <span className="text-white font-semibold">业务挖掘与体验升级</span>：输出高密度的交付原型与设计规范，在严守金融合规的同时极致打通业务闭环。
+                      </div>
+                    </div>
+
+                    <div className="flex gap-2">
+                      <span className="text-brand flex-shrink-0 mt-0.5">▸</span>
+                      <div>
+                        <span className="text-white font-semibold">组件系统规范化重构</span>：自研多工单级联系统级组件规范，实现**设计一致性提升达 83% 以上**。
+                      </div>
+                    </div>
+
+                    <div className="flex gap-2">
+                      <span className="text-brand flex-shrink-0 mt-0.5">▸</span>
+                      <div>
+                        <span className="text-white font-semibold">像素原型与代码高保真还原</span>：掌握样式盒模型，能够跟进协作调试开发结构，**实现落地惊人的 95%+ 还原率**。
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-6 flex flex-col gap-6 h-full justify-between">
+              {/* Education block */}
+              <div className="liquid-glass rounded-2xl p-6 sm:p-8 flex-1">
+                <div className="flex items-center gap-3.5 mb-6 border-b border-white/5 pb-4">
+                  <span className="text-xl">🎓</span>
+                  <h3 className="text-base font-bold text-white">教育背景</h3>
+                </div>
+
+                <div className="space-y-4">
+                  <div>
+                    <h4 className="text-sm font-semibold text-white">天津财经大学珠江学院</h4>
+                    <p className="text-xs text-white/50 font-mono mt-1">本科 (全日制)</p>
+                  </div>
+                  <div className="space-y-2 pt-2 border-t border-white/5 text-xs text-white/70">
+                    <div>🏆 获得优秀级绩点专业前 20% 级</div>
+                    <div>⭐️ GPA 绩点值累计：3.55 (优秀背景)</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Belief block */}
+              <div className="liquid-glass rounded-2xl p-6 sm:p-8 bg-brand/5 border border-brand/10 flex-grow flex flex-col justify-center">
+                <h4 className="text-sm font-bold text-[#00d2ff] uppercase tracking-wider font-mono">
+                  设计信条 / CREED
+                </h4>
+                <p className="text-xs sm:text-sm text-white/70 leading-relaxed mt-4 font-light">
+                  “我深信真正的设计是深层逻辑的优雅表现，不仅需要做到极致可用、交互闭环，更需要用像素还原能力保障落地效果。”
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    // Call To Action & Footer area
+    function FinalCTA() {
+      const [copiedText, setCopiedText] = useState(null);
+
+      const handleCopy = (text, type) => {
+        navigator.clipboard.writeText(text);
+        setCopiedText(type);
+        setTimeout(() => setCopiedText(null), 2000);
+      };
+
+      return (
+        <section id="contact" className="max-w-6xl mx-auto px-6 py-20 md:py-32 z-20 relative">
+          <div className="liquid-glass relative overflow-hidden rounded-3xl px-6 py-16 md:py-24 text-center">
+            
+            {/* Radial glow background */}
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                backgroundImage: "radial-gradient(600px circle at 50% 0%, rgba(0, 210, 255, 0.12), transparent 70%)",
+                opacity: 0.8
+              }}
+            />
+
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tight leading-[1.1] text-white">
+              Let's build outstanding
+              <span className="block mt-2 text-brand">enterprise products together.</span>
+            </h2>
+
+            <p className="mt-6 text-white/50 max-w-lg mx-auto text-sm sm:text-base leading-relaxed font-light">
+              期待与您深度探讨 B 端复杂产品交互创新、全流程组件化落地与 AIGC 工作流。我长期保持开放合作心态，支持远程与跨城发展。
+            </p>
+
+            <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 relative z-10">
+              <a
+                href="mailto:2061789364@qq.com"
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-white text-black font-semibold text-sm px-7 py-4.5 transition-all duration-300 hover:bg-[#00d2ff] hover:text-black hover:scale-[1.03]"
+              >
+                <span>发送邮件联系我</span>
+              </a>
+
+              <a
+                href="tel:+8615122186936"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full border border-white/20 text-white font-semibold text-sm px-7 py-4.5 transition-all hover:bg-white/5"
+              >
+                <span>📞 联系：151-2218-6936</span>
+              </a>
+            </div>
+
+            {/* Quick credentials copy component */}
+            <div className="mt-16 max-w-md mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4 relative z-10">
+              {/* Email Copier */}
+              <div className="liquid-glass rounded-xl p-4 flex items-center justify-between gap-3 text-left">
+                <div className="overflow-hidden">
+                  <span className="text-[10px] uppercase font-bold tracking-widest text-white/30 block">
+                    EMAIL
+                  </span>
+                  <span className="text-xs sm:text-sm text-white/80 block select-all">
+                    2061789364@qq.com
+                  </span>
+                </div>
+                <button
+                  onClick={() => handleCopy("2061789364@qq.com", "email")}
+                  className="text-white/40 hover:text-white p-2 transition-colors cursor-pointer"
+                >
+                  {copiedText === "email" ? <span className="text-brand">✓ 已复制</span> : <span>复制</span>}
+                </button>
+              </div>
+
+              {/* Phone Copier */}
+              <div className="liquid-glass rounded-xl p-4 flex items-center justify-between gap-3 text-left">
+                <div className="overflow-hidden">
+                  <span className="text-[10px] uppercase font-bold tracking-widest text-white/30 block">
+                    PHONE / WECHAT
+                  </span>
+                  <span className="text-xs sm:text-sm text-white/80 block select-all font-mono">
+                    151-2218-6936
+                  </span>
+                </div>
+                <button
+                  onClick={() => handleCopy("15122186936", "phone")}
+                  className="text-white/40 hover:text-white p-2 transition-colors cursor-pointer"
+                >
+                  {copiedText === "phone" ? <span className="text-brand">✓ 已复制</span> : <span>复制</span>}
+                </button>
+              </div>
+            </div>
+
+            <div className="mt-12 text-center text-xs text-white/35 font-mono">
+              © 2026 Ruimin Zhang. All rights reserved. 业务保密数据均已脱敏处理。
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    // Main Master App Entry Layout 
+    function App() {
+      return (
+        <div className="relative min-h-screen overflow-x-hidden bg-[#0c0c0c] text-white select-text">
+          {/* Looping Ambient Background Video */}
+          <div className="fixed inset-0 z-0 pointer-events-none select-none">
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full h-full object-cover opacity-45 scale-105"
+              src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_064122_c4750c0e-7476-4b44-94a2-a85a65c63bf2.mp4"
+            />
+            <div className="absolute inset-0 bg-[#0c0c0c]/85 mix-blend-multiply" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_30%,_#0c0c0c_90%)] opacity-80" />
+          </div>
+
+          {/* Aesthetic grid gridlines overlay */}
+          <div className="hidden xl:block pointer-events-none fixed inset-y-0 left-1/2 -translate-x-[calc(50%+36rem)] w-px bg-white/[0.04] z-[5]" />
+          <div className="hidden xl:block pointer-events-none fixed inset-y-0 left-1/2 translate-x-[calc(-50%+36rem)] w-px bg-white/[0.04] z-[5]" />
+
+          {/* Render structured segments */}
+          <div className="relative z-10 flex flex-col min-h-screen">
+            <Navbar />
+            <Hero />
+            <MenuBar />
+            <DashboardMockup />
+            <Expertise />
+            <SelectedWorks />
+            <Experience />
+            <FinalCTA />
+          </div>
+        </div>
+      );
+    }
+
+    // Direct React Mounting bootstrap
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
